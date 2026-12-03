@@ -9,6 +9,7 @@ from urllib.request import urlopen
 CATALOG = "https://kcsynthesizercollective.bandcamp.com/music"
 RELEASE_PATH = re.compile(r"/(?:album|track)/[a-zA-Z0-9-]+")
 ARTWORK_URL = re.compile(r"https://f[0-9]+\.bcbits\.com/img/a[0-9]+_[0-9]+\.(?:jpg|png)")
+ITEM_ID = re.compile(r"(album|track)-([0-9]+)")
 
 
 class CatalogParser(HTMLParser):
@@ -18,6 +19,7 @@ class CatalogParser(HTMLParser):
         self.release_path = None
         self.title_parts = None
         self.artwork = None
+        self.item_id = None
         self.releases = {}
 
     def handle_starttag(self, tag, attributes):
@@ -26,6 +28,8 @@ class CatalogParser(HTMLParser):
             self.in_grid = True
         if not self.in_grid:
             return
+        if tag == "li":
+            self.item_id = ITEM_ID.fullmatch(attributes.get("data-item-id") or "")
         if tag == "a":
             path = attributes.get("href") or ""
             self.release_path = path if RELEASE_PATH.fullmatch(path) else None
@@ -47,12 +51,17 @@ class CatalogParser(HTMLParser):
         if tag == "p" and self.title_parts is not None:
             title = " ".join("".join(self.title_parts).split())
             if title:
-                self.releases.setdefault(self.release_path, {
+                release = {
                     "path": self.release_path, "title": title, "artwork": self.artwork,
-                })
+                }
+                if self.item_id and self.release_path.startswith(f"/{self.item_id[1]}/"):
+                    release["bandcampId"] = self.item_id[2]
+                self.releases.setdefault(self.release_path, release)
             self.title_parts = None
         elif tag == "a":
             self.release_path = None
+        elif tag == "li":
+            self.item_id = None
         elif tag == "ol":
             self.in_grid = False
 

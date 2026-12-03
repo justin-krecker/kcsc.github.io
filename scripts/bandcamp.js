@@ -1,4 +1,8 @@
 const bandcampReleases = document.querySelector('.bandcamp-releases');
+const bundledPlayers = new Map(Array.from(bandcampReleases.querySelectorAll('li'), item => [
+    new URL(item.querySelector('a').href).pathname,
+    item.querySelector('iframe')?.src
+]));
 
 async function loadBandcampReleases() {
     // Read the refreshed data independently of the GitHub Pages deployment.
@@ -28,6 +32,17 @@ async function loadBandcampReleases() {
             }
             link.append(release.title);
             item.append(link);
+            const type = release.path.split('/')[1];
+            const playerUrl = typeof release.bandcampId === 'string' && /^[0-9]+$/.test(release.bandcampId)
+                ? `https://bandcamp.com/EmbeddedPlayer/${type}=${release.bandcampId}/size=small/bgcol=333333/linkcol=ffdc24/transparent=true/`
+                : bundledPlayers.get(release.path);
+            if (playerUrl) {
+                const player = document.createElement('iframe');
+                player.src = playerUrl;
+                player.title = `Play ${release.title} on Bandcamp`;
+                player.loading = 'lazy';
+                item.append(player);
+            }
             items.append(item);
         }
         bandcampReleases.replaceChildren(items);
