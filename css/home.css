@@ -34,7 +34,7 @@ a:hover, summary:hover { color: var(--yellow); }
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
-    gap: var(--section-inset);
+    gap: var(--page-inset);
     min-height: calc(100vh - var(--page-inset) - var(--social-bar-height));
     min-height: calc(100svh - var(--page-inset) - var(--social-bar-height));
 }
@@ -299,7 +299,7 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
 .show-native-player .video-fallback a { pointer-events: auto; }
 .video-fallback button { margin: 0 .5rem .25rem 0; font: inherit; cursor: pointer; }
 
-.meetups { margin-block-start: var(--section-inset); }
+.meetups { margin-block-start: var(--page-inset); }
 .meetup-grid { display: grid; grid-template-columns: 2fr 3fr; }
 @media (width > 54rem) {
     .masthead, .meetup-grid { grid-template-columns: var(--layout-grid); }
@@ -358,8 +358,7 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
     stroke-linejoin: round;
 }
 .bandcamp-panel {
-    border-top: 0;
-    margin-bottom: clamp(1.25rem, 3vw, 2.5rem);
+    margin-block: var(--page-inset);
 }
 .bandcamp-header { gap: .5rem; }
 .bandcamp-header h2 {
@@ -486,6 +485,9 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
 .outreach svg { fill: currentColor; flex: none; }
 
 @media (max-width: 54rem) {
+    .video-controls #video-play,
+    .video-controls #video-sound { display: none; }
+    .masthead-cables > .patch-cables { transform: translateX(calc(-1 * min(30vw, 15rem))); }
     .show-native-player .video-fallback { display: none; }
     .site-header {
         min-height: 0;
