@@ -1,6 +1,14 @@
 <!doctype html>
-<html lang="en" data-bs-theme="auto" class="h-100" >
-  <head>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Official website of Kansas City Synthesizer Collective">
+    <title>Kansas City Synthesizer Collective</title>
+    <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
+    <link rel="stylesheet" href="css/home.css?v=center-waveform-right-controls">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3PXFLBQ7TS"></script>
     <script>
@@ -11,236 +19,175 @@
       gtag('config', 'G-3PXFLBQ7TS');
     </script>
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Official website of Kansas City Synthesizer Collective">
-    <meta name="author" content="Willbe.Sound">
-    <title>Kansas City Synthesizer Collective</title>
-    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-
-    <style>
-      
-      html, body {
-        min-height: 100%;
-      }
-      main {
-        background-color: rgba(40, 40, 44, 1);
-        padding-top: 50px;
-        border-top: 1px solid rgba(0, 0, 0, 1);
-        box-shadow: inset 0px 0px 10px rgba(0, 0, 0, .7);
-      }
-      .logo-wrap {
-        background: url(img/KCSC-WireBG.png) fixed no-repeat;
-        background-size: cover;
-      }
-      .logo {
-        box-shadow: 0 20px 20px rgba(0,0,0,.35);
-      }
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
-      }
-
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
-
-      .b-example-divider {
-        width: 100%;
-        height: 3rem;
-        background-color: rgba(0, 0, 0, .1);
-        border: solid rgba(0, 0, 0, .15);
-        border-width: 1px 0;
-        box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
-      }
-
-      .b-example-vr {
-        flex-shrink: 0;
-        width: 1.5rem;
-        height: 100vh;
-      }
-
-      .bi {
-        vertical-align: -.125em;
-        fill: currentColor;
-      }
-
-      .nav-scroller {
-        position: relative;
-        z-index: 2;
-        height: 2.75rem;
-        overflow-y: hidden;
-      }
-
-      .nav-scroller .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        padding-bottom: 1rem;
-        margin-top: -1px;
-        overflow-x: auto;
-        text-align: center;
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .btn-bd-primary {
-        --bd-violet-bg: #712cf9;
-        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
-
-        --bs-btn-font-weight: 600;
-        --bs-btn-color: var(--bs-white);
-        --bs-btn-bg: var(--bd-violet-bg);
-        --bs-btn-border-color: var(--bd-violet-bg);
-        --bs-btn-hover-color: var(--bs-white);
-        --bs-btn-hover-bg: #6528e0;
-        --bs-btn-hover-border-color: #6528e0;
-        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-        --bs-btn-active-color: var(--bs-btn-hover-color);
-        --bs-btn-active-bg: #5a23c8;
-        --bs-btn-active-border-color: #5a23c8;
-      }
-
-      .bd-mode-toggle {
-        z-index: 1500;
-      }
-
-      .bd-mode-toggle .dropdown-menu .active .bi {
-        display: block !important;
-      }
-      #myVideo {
-        object-fit: cover;
-        width: 100vw;
-        height: 100vh;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: -1;
-      }
-      .click {
-        cursor: pointer;
-      }
-      #directory-content li {
-        text-align: left;
-      }
-      .directory-entry {
-        padding: 1em;
-        background-color: rgba(255,255,255,0.05);
-        flex-grow: 1;
-      }
-      .directory-entry a {
-        color: white;
-      }
-      .toggle-content {
-        display: none;
-      }
-      .toggle-content.is-visible {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-evenly;
-        align-items: stretch;
-        align-content: stretch;
-        gap: 2em 2em;
-        padding-bottom: 2em;
-      }
-    </style>
-    <!-- Custom styles for this template -->
-    <link href="css/cover.css" rel="stylesheet">
-  </head>
-  <body class="d-flex text-center text-bg-dark h-100" >
-    <h1 class="visually-hidden">Kansas City Synthesizer Collective</h1>
-    <div class="cover-container d-flex w-100 h-100 mx-auto flex-column">
-      <header class="d-flex d-none flex-wrap justify-content-center py-3 mb-auto">
-
-        <ul class="d-none nav nav-pills my-auto">
-          <li class="nav-item">
-            <a href="https://discord.gg/DUkHXX8PKf" class="nav-link text-white" aria-current="page">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-discord" viewBox="0 0 16 16">
-                <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
-              </svg> Discord
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="https://www.instagram.com/kcsynthesizercollective/" class="nav-link text-white" aria-current="page">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
-                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
-              </svg> Instagram
-            </a>
-          </li>
+    <script defer src="scripts/index.js?v=synced-youtube-controls"></script>
+    <script defer src="scripts/bandcamp.js?v=2"></script>
+</head>
+<body>
+    <nav class="social-bar wrap" id="top" aria-label="Find KCSC online">
+        <ul class="outreach">
+            <li><a href="https://www.instagram.com/kcsynthesizercollective/" aria-label="Instagram"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+            <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+          </svg><span>Instagram</span></a></li>
+            <li><a href="https://kcsynthesizercollective.bandcamp.com/" aria-label="Bandcamp"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 640 640"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M320 72C183 72 72 183 72 320C72 457 183 568 320 568C457 568 568 457 568 320C568 183 457 72 320 72zM368.2 398.1L187.2 398.1L271.9 242L452.9 242L368.2 398.1z"/>
+          </svg><span>Bandcamp</span></a></li>
+            <li><a href="https://www.youtube.com/@KCSynthesizerCollective" aria-label="YouTube"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16">
+              <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/>
+            </svg><span>YouTube</span></a></li>
+            <li><a href="https://www.twitch.tv/kcsynthesizercollective/" aria-label="Twitch"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-twitch" viewBox="0 0 16 16">
+              <path d="M3.857 0 1 2.857v10.286h3.429V16l2.857-2.857H9.57L14.714 8V0zm9.714 7.429-2.285 2.285H9l-2 2v-2H4.429V1.143h9.142z"/>
+              <path d="M11.857 3.143h-1.143V6.57h1.143zm-3.143 0H7.571V6.57h1.143z"/>
+            </svg><span>Twitch</span></a></li>
+            <li><a href="/radio.html" aria-label="KCSC Radio"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-boombox-fill" viewBox="0 0 16 16">
+            <path d="M14 0a.5.5 0 0 1 .5.5V2h.5a1 1 0 0 1 1 1v2H0V3a1 1 0 0 1 1-1h12.5V.5A.5.5 0 0 1 14 0M2 3.5a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0m2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0m7.5.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1m1.5-.5a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0M9.5 3h-3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1M6 10.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-1.5.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1m7 1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m.5-1.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"/>
+            <path d="M0 6h16v8a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm2 4.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0m7 0a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0"/>
+          </svg><span>KCSC Radio</span></a></li>
         </ul>
-      </header>
-
-      <a style="padding:15vh 0" href="/" class="logo-wrap d-flex justify-content-center align-item-center link-body-emphasis text-decoration-none">
-        <img style="width: 150px;" class="logo" src="img/KCSCLogo.jpeg" />
-      </a>
-
-      <main>
-        <div class="container">
-          <h1 class="mb-4">Kansas City Synthesizer Collective</h1>
-          <p class="lead fw-bold mb-5">1st and 3rd Tuesdays @ <a class="text-white" href="https://maps.app.goo.gl/hhMBBgTRArAuuxsRA?g_st=ic">Stockyards Brewing Co</a>, 6pm - 10pm</p>
-
-          <p class="lead mb-5">
-            <a href="https://discord.gg/DUkHXX8PKf" class="btn btn-primary btn-lg btn-light fw-bold border-white bg-white">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-discord" viewBox="0 0 16 16">
-              <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
-            </svg> Discord</a>
-            <a href="https://kcsynthesizercollective.bandcamp.com/" class="btn btn-primary btn-lg btn-light fw-bold border-white bg-white">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 640 640"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M320 72C183 72 72 183 72 320C72 457 183 568 320 568C457 568 568 457 568 320C568 183 457 72 320 72zM368.2 398.1L187.2 398.1L271.9 242L452.9 242L368.2 398.1z"/>
-              </svg> Bandcamp</a>
-            <a href="https://www.instagram.com/kcsynthesizercollective/" class="btn btn-primary btn-lg btn-light fw-bold border-white bg-white">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
-                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
-              </svg> Instagram</a>
-              <a href="https://www.youtube.com/@KCSynthesizerCollective" class="btn btn-primary btn-lg btn-light fw-bold border-white bg-white">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16">
-                  <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/>
-                </svg> Youtube</a>
-              <a href="https://www.twitch.tv/kcsynthesizercollective/" class="btn btn-primary btn-lg btn-light fw-bold border-white bg-white">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-twitch" viewBox="0 0 16 16">
-                  <path d="M3.857 0 1 2.857v10.286h3.429V16l2.857-2.857H9.57L14.714 8V0zm9.714 7.429-2.285 2.285H9l-2 2v-2H4.429V1.143h9.142z"/>
-                  <path d="M11.857 3.143h-1.143V6.57h1.143zm-3.143 0H7.571V6.57h1.143z"/>
-                </svg> Twitch</a>
-            <a href="/radio" class="btn btn-primary btn-lg btn-light fw-bold border-white bg-white">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-boombox-fill" viewBox="0 0 16 16">
-                <path d="M14 0a.5.5 0 0 1 .5.5V2h.5a1 1 0 0 1 1 1v2H0V3a1 1 0 0 1 1-1h12.5V.5A.5.5 0 0 1 14 0M2 3.5a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0m2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0m7.5.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1m1.5-.5a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0M9.5 3h-3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1M6 10.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-1.5.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1m7 1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m.5-1.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"/>
-                <path d="M0 6h16v8a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm2 4.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0m7 0a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0"/>
-              </svg> KCSC Radio</a>
-          </p>
-          <div id="directory-main">
-            
-              <a class="btn btn-primary-outline text-white border-white mb-5" href="#directory-main"><span class="lead fw-bold click" id="directory-header">View Artist Directory</span></a>
-           
-            <div data-bs-spy="scroll" data-bs-target="#directory-header" id="directory-content" class="toggle-content"></div>
+    </nav>
+    <header class="site-header">
+        <nav class="masthead poster-frame wrap" aria-label="Main navigation">
+            <div class="masthead-cables" aria-hidden="true">
+                <div class="patch-cables patch-cables-across patch-cables-offset" aria-hidden="true">
+                    <svg viewBox="0 0 1000 135" fill="none" focusable="false">
+                        <g transform="translate(128 0)">
+                            <path d="M34 -24C74 67 190 85 266 -24" stroke="#f5de30"/>
+                            <path d="M105 -24C179 102 245 146 428 -24" stroke="#3159d9"/>
+                            <path d="M245 -24C287 160 432 142 508 -24" stroke="#ef4c46"/>
+                        </g>
+                    </svg>
+                </div>
+                <svg class="patch-cables patch-cables-across" viewBox="0 0 1000 135" fill="none" aria-hidden="true" focusable="false">
+                    <g transform="translate(86 0)">
+                        <path d="M459 -24C545 45 687 144 866 -24" stroke="#f5de30"/>
+                        <path d="M565 -24C637 125 799 67 927 -24" stroke="#3159d9"/>
+                    </g>
+                </svg>
+                <svg class="patch-cables" viewBox="0 0 336 280" fill="none" aria-hidden="true" focusable="false">
+                    <g transform="translate(56 0) rotate(20 336 160)">
+                        <path d="M112 -23C118 214 296 218 329 -23" stroke="#3159d9"/>
+                        <path d="M75 -23C169 154 250 170 365 79" stroke="#f5de30"/>
+                    </g>
+                    <path d="M20 -24C66 125 142 260 350 150" stroke="#3159d9"/>
+                    <path d="M140 -24C150 165 225 240 350 200" stroke="#ef4c46"/>
+                </svg>
+            </div>
+            <a class="brand" href="/" aria-label="Kansas City Synthesizer Collective home">
+                <img src="img/kcsc-logo-full-light.png" alt="" width="2160" height="760">
+            </a>
+            <a class="primary" href="https://discord.gg/DUkHXX8PKf">
+                <span class="primary-label">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/></svg>
+                    <img src="img/rader/join-us-on-discord.svg" alt="Join us on Discord">
+                    <img src="img/rader/arrow-up-right.svg" alt="">
+                </span>
+            </a>
+        </nav>
+      <div class="hero poster-frame">
+        <div class="screen" id="waveforms-screen">
+            <img class="poster" alt="" width="960" height="540" hidden>
+            <div class="video-fallback" hidden>
+                <p role="status"></p>
+                <button type="button" hidden>Play video</button>
+                <a href="https://www.youtube.com/playlist?list=PLFP1DLpERKQKQmoq-IlN4FQ9-IBZKZ8rz">Watch on YouTube</a>
+            </div>
+        </div>
+        <div class="hero-actions wrap">
+          <div class="video-row">
+              <div class="hero-grid">
+                  <div class="intro">
+                      <h1>Kansas City<br>Synthesizer<br>Collective</h1>
+                      <p class="intro-description">A Kansas City community for electronic musicians, synthesizer enthusiasts, and hardware experimenters.</p>
+                      <p class="video-credit" hidden>
+                          <time id="video-date">
+                              <span id="video-date-value"></span>
+                          </time>
+                          <a id="video-credit-link">
+                              <span id="video-artist"></span>
+                          </a>
+                      </p>
+                  </div>
+              </div>
+              <div class="waveforms-stripe" aria-hidden="true"><canvas></canvas></div>
+              <div class="video-controls" role="group" aria-label="Header video controls" hidden>
+                  <button type="button" id="video-play" aria-label="Play video">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path class="icon-default" fill="currentColor" d="M8 5v14l11-7z"/>
+                          <path class="icon-alternate" fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/>
+                      </svg>
+                  </button>
+                  <button type="button" data-random-video aria-label="Shuffle video" title="Shuffle video">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3.5-2 5-4.5m2-3C14.5 8 16 6 18 6h3m-4-4 4 4-4 4"/>
+                      </svg>
+                  </button>
+                  <button type="button" id="video-sound" aria-label="Unmute">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                          <path fill="currentColor" stroke="none" d="M3 9v6h4l5 4V5L7 9z"/>
+                          <path class="icon-default" d="m16 10 4 4m0-4-4 4"/>
+                          <path class="icon-alternate" fill="none" d="M15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>
+                      </svg>
+                  </button>
+              </div>
           </div>
         </div>
-
-      </main>
-
-      <footer class="d-none mt-auto text-white-50">
-        <p>
-          &copy; Copyright Kansas City Synthesizer Collective
-        </p>
-      </footer>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
-    <script src="scripts/directory.js"></script>
-    <script src="scripts/index.js"></script>
-    <script type="text/javascript">
-      // I'm trying to be as compatible as possible ~JF //https://www.codeinwp.com/snippets/jquery-document-ready-in-vanilla-javascript/
-      document.onreadystatechange = function () {
-        if (document.readyState === "interactive") {
-          directory();
-        }
-      };
-    </script>
-  </body>
+      </div>
+    </header>
+    <main>
+        <section class="meetups" id="meetups" aria-labelledby="meetups-heading">
+            <div class="meetup-grid wrap poster-frame">
+                <h2 class="poster-heading" id="meetups-heading">
+                    <img class="poster-glyph" src="img/rader/rain-cloud.svg" alt="">
+                    <img class="poster-title" src="img/rader/meetups.svg" alt="Meetups">
+                    <img class="poster-glyph" src="img/rader/no-entry.svg" alt="">
+                </h2>
+                <div class="meetup-details">
+                    <p><svg viewBox="0 0 24 24" aria-hidden="true"><g id="calendar-icon"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4m10-4v4M3 10h18"/></g></svg>First and third Tuesdays</p>
+                    <p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>6–10 PM</p>
+                    <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg><a class="underlined" href="https://maps.app.goo.gl/hhMBBgTRArAuuxsRA?g_st=ic">Stockyards Brewing Co.</a></p>
+                </div>
+            </div>
+        </section>
+        <section class="community wrap poster-frame" id="about" aria-labelledby="about-heading">
+            <div class="community-intro">
+                <svg class="patch-cables about-cables" viewBox="0 0 290 120" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M48 -14C59 73 116 68 113-14" stroke="#3159d9"/>
+                    <path d="M30 -14C44 112 166 103 184-14" stroke="#ef4c46"/>
+                    <path d="M66 -14C88 83 179 72 221-14" stroke="#f5de30"/>
+                    <path d="M14 -14C27 146 219 125 267-14" stroke="#3159d9"/>
+                </svg>
+                <h2 class="poster-heading" id="about-heading">
+                    <img class="poster-glyph" src="img/rader/globe.svg" alt="">
+                    <img class="poster-title" src="img/rader/about-kcsc.svg" alt="About KCSC">
+                    <img class="poster-glyph" src="img/rader/sun.svg" alt="">
+                </h2>
+                <p>We get together to explore electronic instruments, share what we’re making, and support local artists.</p>
+            </div>
+        </section>
+        <section class="bandcamp-panel poster-frame" aria-labelledby="bandcamp-heading">
+            <div class="poster-heading bandcamp-header">
+                <h2 id="bandcamp-heading">
+                    <img class="poster-glyph" src="img/rader/snowflake.svg" alt="">
+                    <img class="poster-title" src="img/rader/kcsc-compilations.svg" alt="KCSC Compilations">
+                    <img class="poster-glyph" src="img/rader/sun.svg" alt="">
+                </h2>
+                <a href="https://kcsynthesizercollective.bandcamp.com/" aria-label="View all KCSC releases on Bandcamp">View all</a>
+            </div>
+            <ul class="bandcamp-releases" aria-label="Bandcamp releases">
+                <li><a href="https://kcsynthesizercollective.bandcamp.com/album/cicada-serenade-2025"><img src="https://f4.bcbits.com/img/a3302750799_2.jpg" alt="" width="80" height="80" loading="lazy">Cicada Serenade | 2025</a></li>
+                <li><a href="https://kcsynthesizercollective.bandcamp.com/album/bi-state-voltage-controllers-vol-002"><img src="https://f4.bcbits.com/img/a2574061640_2.jpg" alt="" width="80" height="80" loading="lazy">Bi-state Voltage Controllers Vol. 002</a></li>
+                <li><a href="https://kcsynthesizercollective.bandcamp.com/album/bi-state-voltage-controllers-vol-001"><img src="https://f4.bcbits.com/img/a2505382229_2.jpg" alt="" width="80" height="80" loading="lazy">Bi-state Voltage Controllers Vol. 001</a></li>
+            </ul>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <nav aria-label="Footer navigation">
+            <ul>
+                <li><a href="#top">Home</a></li>
+                <li><a href="#meetups">Meetups</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#bandcamp-heading">Compilations</a></li>
+            </ul>
+        </nav>
+        <p>&copy; 2026 Kansas City Synthesizer Collective. All rights reserved.</p>
+    </footer>
+</body>
 </html>
