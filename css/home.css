@@ -448,7 +448,7 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
     line-height: 1.6;
 }
 .social-bar {
-    color: var(--ink);
+    color: var(--yellow);
 }
 
 .poster-frame,
@@ -458,9 +458,6 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
 .meetup-details p + p,
 .bandcamp-releases li + li {
     border-image: var(--keyline-grain) 1 repeat;
-}
-.social-bar a:hover {
-    color: var(--yellow);
 }
 .social-bar a:focus-visible {
     outline-offset: -2px;
@@ -504,7 +501,6 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
     #video-artist { min-width: 0; overflow-wrap: anywhere; }
     .social-bar {
         --social-bar-height: 44px;
-        color: var(--yellow);
     }
     .outreach span { display: none; }
     .outreach svg { width: 1.15rem; height: 1.15rem; }
