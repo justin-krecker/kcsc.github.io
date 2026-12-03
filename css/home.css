@@ -502,6 +502,10 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
     .meetup-grid { grid-template-columns: 1fr; }
     .poster-heading { font-size: clamp(.875rem, 5.4vw, 1.75rem); }
     #video-artist { min-width: 0; overflow-wrap: anywhere; }
+    .social-bar {
+        --social-bar-height: 44px;
+        color: var(--yellow);
+    }
     .outreach span { display: none; }
     .outreach svg { width: 1.15rem; height: 1.15rem; }
     .masthead .primary {
