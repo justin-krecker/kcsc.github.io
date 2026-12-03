@@ -12,7 +12,8 @@
     --keyline: #ffdc24a6;
     --keyline-grain: url("../img/yellow-keyline.svg");
     --section-grain: url("../img/section-grain.svg");
-    --mono: ui-monospace, Menlo, Consolas, monospace;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
     font-family: var(--mono);
     --paper-texture: url("../img/western-waveforms-paper.png");
     background:
@@ -25,7 +26,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; padding: var(--page-inset); }
-a { color: inherit; text-underline-offset: .3em; }
+a { color: inherit; text-decoration: none; }
 a:hover, summary:hover { color: var(--yellow); }
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 5px; }
 
@@ -91,7 +92,7 @@ a:hover, summary:hover { color: var(--yellow); }
     background-blend-mode: soft-light;
     color: var(--paper);
 }
-.video-row .hero-grid a:hover { color: inherit; text-decoration: underline; }
+.video-row .hero-grid a:hover { color: inherit; }
 .video-row :focus-visible { outline-color: var(--paper); outline-offset: -2px; }
 .video-row:has(.video-credit:not([hidden]), .video-controls:not([hidden])) {
     border-block-start: 1px solid var(--keyline);
@@ -136,7 +137,7 @@ a:hover, summary:hover { color: var(--yellow); }
     white-space: nowrap;
 }
 h1, h2, .primary {
-    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--display);
     font-weight: 950;
     text-transform: uppercase;
 }
@@ -199,7 +200,6 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
 .primary-label img { width: auto; height: .75em; }
 .primary-label svg { flex: none; width: 1em; height: 1em; fill: currentColor; }
 .primary:hover { background: var(--ink); color: var(--paper); }
-.underlined { text-transform: uppercase; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
 .masthead a, .hero-grid a { pointer-events: auto; }
 .video-controls {
     display: flex;
@@ -385,7 +385,7 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
     font-size: clamp(.75rem, 1.35vw, 1rem);
     white-space: nowrap;
 }
-.bandcamp-header a:hover { color: inherit; text-decoration-thickness: 2px; }
+.bandcamp-header a:hover { color: inherit; }
 .bandcamp-header a:focus-visible { outline-color: currentColor; }
 .bandcamp-releases {
     display: grid;
@@ -394,17 +394,29 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
     padding: 0;
     list-style: none;
 }
-.bandcamp-releases li { grid-column: span 4; }
+.bandcamp-releases li {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(.5rem, 2vw, 1.5rem);
+}
 .bandcamp-releases li + li { border-inline-start: 1px solid var(--keyline); }
 .bandcamp-releases a {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: .75rem;
-    height: 100%;
-    padding: clamp(.5rem, 2vw, 1.5rem);
+    flex: 1;
     text-align: center;
+    font-size: clamp(1rem, 1.45vw, 1.125rem);
+    line-height: 1.55;
     overflow-wrap: anywhere;
+}
+.bandcamp-releases iframe {
+    width: 100%;
+    height: 42px;
+    margin-top: .75rem;
+    border: 0;
 }
 .bandcamp-releases img {
     flex: none;
@@ -475,18 +487,17 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
 }
 .outreach {
     display: flex;
-    justify-content: center;
     list-style: none;
     padding: 0;
     margin-block: 0;
 }
-.outreach li { flex: 0 1 44px; min-width: 0; }
+.outreach li { flex: 1 0 44px; min-width: 44px; }
 .outreach a {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: var(--social-bar-height);
+    min-height: max(44px, var(--social-bar-height));
     text-decoration: none;
 }
 .outreach svg { fill: currentColor; flex: none; width: 1.15rem; height: 1.15rem; }
@@ -499,8 +510,8 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
     .site-header {
         min-height: 0;
         grid-template-rows: auto auto;
-        overflow-x: clip;
     }
+    .masthead, .hero { overflow-x: clip; }
     .hero { grid-template-rows: auto auto; }
     .screen {
         aspect-ratio: 16 / 9;
@@ -518,10 +529,35 @@ h2 { font-size: clamp(2.4rem, 5.15vw, 5rem); }
     }
 }
 @media (max-width: 35rem) {
-    .masthead { --logo-size: 2rem; font-size: clamp(.625rem, 2.4vw, .875rem); }
+    .bandcamp-releases li { grid-column: 1 / -1; }
+    .bandcamp-releases li + li {
+        border-inline-start: 0;
+        border-block-start: 1px solid var(--keyline);
+    }
+    .masthead {
+        --logo-size: 2rem;
+        --logo-cell-size: calc(var(--logo-size) + 45px);
+        grid-template-columns: var(--logo-cell-size) minmax(0, 1fr);
+        font-size: clamp(.625rem, 2.4vw, .875rem);
+    }
+    .masthead .brand {
+        justify-self: stretch;
+        justify-content: center;
+        min-height: var(--logo-cell-size);
+        padding: .6rem;
+    }
+    .masthead .brand img {
+        --square-logo-size: calc(var(--logo-size) + .8rem);
+        width: var(--square-logo-size);
+        height: var(--square-logo-size);
+        object-fit: cover;
+    }
     .intro .video-credit { font-size: .875rem; overflow-wrap: anywhere; }
     .video-credit a, .video-credit time { padding-inline-end: .3rem; }
     .video-credit time { font-size: .65em; white-space: normal; }
+}
+@media (max-width: 22rem) {
+    :root { --page-inset: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     .waveforms-stripe::before { animation: none !important; }
