@@ -136,70 +136,180 @@ if ('IntersectionObserver' in window) {
     const dateValue = document.querySelector('#video-date-value');
     const creditLink = document.querySelector('#video-credit-link');
     const controls = document.querySelector('.video-controls');
-    const playButton = document.querySelector('#video-play');
     const soundButton = document.querySelector('#video-sound');
+    const playButton = document.querySelector('#video-play');
     const poster = screen.querySelector('.poster');
+    const fallback = screen.querySelector('.video-fallback');
+    const fallbackStatus = fallback.querySelector('[role="status"]');
+    const fallbackPlay = fallback.querySelector('button');
     const videoRow = controls.closest('.video-row');
-    const meetupHeading = document.querySelector('#meetups-heading');
+    const waveform = videoRow.querySelector('.waveforms-stripe');
+    const canvas = waveform.querySelector('canvas');
+    const trace = canvas.getContext('2d');
+    const traceColors = ['#3461ed', '#ef4c46', '#ffdc24', '#f4efe5', '#ffdc24', '#ef4c46', '#3461ed'];
     let player;
     let visible = false;
     let loading = false;
     let startPlayback;
+    let playerSyncTimer;
+    let waveformFrame;
     let selection = selectPerformance();
 
     function alignArtistColumn() {
         if (!matchMedia('(width > 54rem)').matches) return;
-        const headingStyle = getComputedStyle(meetupHeading);
-        const headingContent = [...meetupHeading.children].reduce(
-            (width, item) => width + item.getBoundingClientRect().width, 0
-        );
-        const headingWidth = headingContent + parseFloat(headingStyle.paddingLeft)
-            + parseFloat(headingStyle.paddingRight) + parseFloat(headingStyle.columnGap)
-            * (meetupHeading.childElementCount - 1) + 1;
-        const creditWidth = credit.hidden ? 0
-            : artistName.scrollWidth + creditLink.clientWidth - artistName.clientWidth;
-        const artistWidth = Math.min(videoRow.clientWidth * .52, Math.ceil(Math.max(headingWidth, creditWidth)));
+        credit.style.width = 'max-content';
+        const creditWidth = credit.getBoundingClientRect().width;
+        credit.style.removeProperty('width');
+        const columnCount = Number(getComputedStyle(videoRow).getPropertyValue('--layout-columns'));
+        const columnWidth = videoRow.getBoundingClientRect().width / columnCount;
+        if (!(columnWidth > 0)) return;
+
+        controls.style.width = 'max-content';
+        const controlsSpan = Math.ceil(controls.getBoundingClientRect().width / columnWidth);
+        controls.style.removeProperty('width');
+        const controlsWidth = controlsSpan * columnWidth;
+        const contentWidth = creditWidth + controlsWidth;
+        const preferredSpans = [columnCount / 3, columnCount / 2, columnCount * 2 / 3];
+        const columnSpan = preferredSpans.find(span => span * columnWidth >= contentWidth)
+            ?? preferredSpans.at(-1);
+        const artistWidth = Math.max(0, columnSpan - controlsSpan) * columnWidth;
         videoRow.style.setProperty('--artist-column', `${artistWidth}px`);
-        document.documentElement.style.setProperty('--meetup-column', `${artistWidth - 1}px`);
+        videoRow.style.setProperty('--controls-column', `${controlsWidth}px`);
     }
 
     window.addEventListener('resize', alignArtistColumn);
-    for (const image of meetupHeading.querySelectorAll('img')) {
-        image.addEventListener('load', alignArtistColumn);
-    }
     alignArtistColumn();
     poster.addEventListener('load', () => { poster.hidden = false; });
     poster.addEventListener('error', () => { poster.hidden = true; });
     showLoadingPoster(selection.videoId);
+    updateCredit();
+    setWaveformMotion('steady');
+    if (motion.matches) showPlaybackFallback('Autoplay is paused for reduced motion.');
+
+    function requestPlayback() {
+        if (startPlayback) startPlayback(true);
+        else player?.playVideo();
+    }
+
+    fallbackPlay.addEventListener('click', requestPlayback);
+    playButton.addEventListener('click', () => {
+        if (player?.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+        else requestPlayback();
+    });
+
+
+    function showPlaybackFallback(message, canPlayInline = false) {
+        const { videoId, startSeconds } = selection;
+        fallback.querySelector('a').href = `https://www.youtube.com/watch?v=${videoId}&t=${startSeconds}s`;
+        fallbackStatus.textContent = message;
+        fallbackPlay.hidden = !canPlayInline;
+        fallback.hidden = false;
+    }
 
     function showLoadingPoster(videoId) {
         poster.hidden = true;
         poster.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-        screen.classList.remove('has-played');
+        screen.classList.remove('has-played', 'show-native-player');
+        fallback.hidden = true;
     }
 
-    for (const button of controls.querySelectorAll('[data-random-video]')) {
-        button.addEventListener('click', () => {
-            selection = selectPerformance(selection.videoId);
-            startPlayback = undefined;
-            updateCredit();
-            const { videoId, startSeconds } = selection;
-            showLoadingPoster(videoId);
-            player.loadVideoById({ videoId, startSeconds });
-        });
+    function playRandomPerformance() {
+        selection = selectPerformance(selection.videoId);
+        startPlayback = undefined;
+        updateCredit();
+        const { videoId, startSeconds } = selection;
+        showLoadingPoster(videoId);
+        setWaveformMotion('steady');
+        player.loadVideoById({ videoId, startSeconds });
     }
 
-    playButton.addEventListener('click', () => {
-        if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
-        else if (startPlayback) startPlayback(true);
-        else player.playVideo();
-    });
+    controls.querySelector('[data-random-video]').addEventListener('click', playRandomPerformance);
+
     soundButton.addEventListener('click', () => {
         const muted = player.isMuted();
         if (muted) player.unMute();
         else player.mute();
-        soundButton.setAttribute('aria-label', muted ? 'Mute' : 'Unmute');
+        syncPlayerControls(player, !muted);
     });
+
+    function syncPlayerControls(target, muted = target.isMuted(), state = target.getPlayerState()) {
+        const playing = state === YT.PlayerState.PLAYING;
+        playButton.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+        soundButton.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+        const showFrequencyTraces = trace && !muted && playing;
+        setWaveformMotion(showFrequencyTraces ? 'pulse' : 'steady');
+    }
+
+    function setWaveformMotion(mode) {
+        waveform.dataset.motion = mode;
+        if (mode === 'pulse' && !motion.matches && !waveformFrame) {
+            waveformFrame = requestAnimationFrame(drawWaveform);
+        }
+    }
+
+    function drawWaveform(timestamp) {
+        waveformFrame = undefined;
+        if (waveform.dataset.motion !== 'pulse' || motion.matches) return;
+
+        const { clientWidth: width, clientHeight: height } = canvas;
+        const density = Math.min(window.devicePixelRatio || 1, 2);
+        const pixelWidth = Math.round(width * density);
+        const pixelHeight = Math.round(height * density);
+        if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+            canvas.width = pixelWidth;
+            canvas.height = pixelHeight;
+        }
+        trace.setTransform(density, 0, 0, density, 0, 0);
+        trace.clearRect(0, 0, width, height);
+        trace.lineWidth = 1.6;
+        const time = timestamp / 1000;
+        const bandCount = Math.max(4, Math.min(28, Math.round(width / 26)));
+        const levels = Array.from({ length: bandCount }, (_, index) => {
+            const frequency = index / (bandCount - 1);
+            const tempo = 1.8 + frequency * 4.8;
+            const localEnergy = waveformNoise(time * tempo, index + 10);
+            const sharedEnergy = waveformNoise(time * 2.2 + frequency * 3, 2);
+            const energy = localEnergy * .8 + sharedEnergy * .2;
+            return height * (.06 + .43 * energy ** 1.5) * (1 - .25 * frequency);
+        });
+        const points = [];
+
+        for (let x = 0; x <= width + 2; x += 2) {
+            const band = Math.min(1, x / Math.max(1, width)) * (bandCount - 1);
+            const left = Math.min(bandCount - 2, Math.floor(band));
+            const fraction = band - left;
+            const blend = fraction * fraction * (3 - 2 * fraction);
+            const level = levels[left] + (levels[left + 1] - levels[left]) * blend;
+            const spread = Math.min(5, height * (.045 + .135 * level / Math.max(1, height)));
+            const pinch = waveformNoise(time * 2.4 + band * .65, 42) ** 2;
+            const spacing = Math.max(.75, spread * (1 - .78 * pinch));
+            points.push([x, level, spacing]);
+        }
+
+        for (const [index, color] of traceColors.entries()) {
+            trace.beginPath();
+            trace.strokeStyle = color;
+            for (const [x, level, spacing] of points) {
+                const y = height * .73 - level + (index - 3) * spacing;
+                if (x === 0) trace.moveTo(x, y);
+                else trace.lineTo(x, y);
+            }
+            trace.stroke();
+        }
+        waveformFrame = requestAnimationFrame(drawWaveform);
+    }
+
+    function waveformNoise(position, seed) {
+        const sample = index => {
+            let value = Math.imul(index ^ Math.imul(seed, 0x9e3779b1), 0x85ebca6b);
+            value = Math.imul(value ^ (value >>> 13), 0xc2b2ae35);
+            return ((value ^ (value >>> 16)) >>> 0) / 0xffffffff;
+        };
+        const index = Math.floor(position);
+        const fraction = position - index;
+        const blend = fraction * fraction * (3 - 2 * fraction);
+        return sample(index) * (1 - blend) + sample(index + 1) * blend;
+    }
 
     const observer = new IntersectionObserver(([entry]) => {
         visible = entry.intersectionRatio >= 0.5;
@@ -208,7 +318,6 @@ if ('IntersectionObserver' in window) {
             loadPerformance();
         }
         if (visible) startPlayback?.();
-        else player?.pauseVideo?.();
     }, { threshold: 0.5 });
     observer.observe(screen);
     motion.addEventListener('change', () => {
@@ -252,13 +361,24 @@ if ('IntersectionObserver' in window) {
     function loadPerformance() {
         const { videoId, startSeconds } = selection;
         const script = document.createElement('script');
+        let playbackTimeout;
+        const loadTimeout = setTimeout(() => {
+            showPlaybackFallback('YouTube is taking longer than expected to load.');
+        }, 8000);
+        script.addEventListener('error', () => {
+            clearTimeout(loadTimeout);
+            showPlaybackFallback('The YouTube player could not load.');
+        });
 
         window.onYouTubeIframeAPIReady = () => {
             const iframe = document.createElement('iframe');
             const parameters = new URLSearchParams({
                 enablejsapi: '1',
                 origin: location.origin,
+                autoplay: visible && !motion.matches && !document.hidden ? '1' : '0',
+                mute: '1',
                 playsinline: '1',
+                controls: '1',
                 cc_load_policy: '0',
                 start: String(startSeconds),
                 rel: '0'
@@ -272,28 +392,53 @@ if ('IntersectionObserver' in window) {
             player = new YT.Player(iframe, {
                 events: {
                     onReady({ target }) {
+                        clearTimeout(loadTimeout);
+                        fallback.hidden = true;
                         target.mute();
                         controls.hidden = false;
+                        syncPlayerControls(target, true);
+                        clearInterval(playerSyncTimer);
+                        // Native YouTube mute changes can occur without a playback-state event.
+                        playerSyncTimer = setInterval(() => syncPlayerControls(target), 300);
+                        alignArtistColumn();
                         startPlayback = (requested = false) => {
                             if (!requested && (!visible || motion.matches || document.hidden)) return;
 
                             startPlayback = undefined;
-                            target.loadVideoById({ videoId, startSeconds });
+                            if (target.getPlayerState() !== YT.PlayerState.PLAYING) {
+                                playbackTimeout = setTimeout(() => {
+                                    showPlaybackFallback('Playback did not start automatically.', true);
+                                }, 6000);
+                                target.playVideo();
+                            }
                         };
                         startPlayback();
                     },
-                    onStateChange({ data, target }) {
-                        if (data === YT.PlayerState.PLAYING) {
-                            screen.classList.add('has-played');
-                            if (credit.hidden) updateCredit();
-                        }
-                        playButton.setAttribute('aria-label', data === YT.PlayerState.PLAYING ? 'Pause video' : 'Play video');
-                        soundButton.setAttribute('aria-label', target.isMuted() ? 'Unmute' : 'Mute');
-                    },
-                    onError() {
-                        credit.hidden = true;
+                    onAutoplayBlocked() {
+                        clearTimeout(playbackTimeout);
+                        controls.hidden = false;
                         alignArtistColumn();
+                        screen.classList.add('show-native-player');
+                        showPlaybackFallback('Tap the video to play.');
+                    },
+                    onStateChange({ data, target }) {
+                        syncPlayerControls(target, target.isMuted(), data);
+                        if (data === YT.PlayerState.PLAYING) {
+                            clearTimeout(playbackTimeout);
+                            fallback.hidden = true;
+                            screen.classList.add('has-played');
+                        }
+                        if (data === YT.PlayerState.ENDED) playRandomPerformance();
+                    },
+                    onError({ data }) {
+                        clearInterval(playerSyncTimer);
+                        setWaveformMotion('steady');
+                        screen.classList.remove('show-native-player');
+                        clearTimeout(loadTimeout);
+                        clearTimeout(playbackTimeout);
+                        showPlaybackFallback(`YouTube could not play this video (error ${data}).`);
                         controls.hidden = true;
+                        alignArtistColumn();
                         startPlayback = undefined;
                         player?.destroy();
                         player = undefined;
